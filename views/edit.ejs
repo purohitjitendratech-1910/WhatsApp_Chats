@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit message</title>
+</head>
+<body>
+    <h1>hi <%= chat.from %> do you want to edit your massage sent to <%= chat.to %></h1>
+    <p>your id is : <%= chat._id%></p>
+    <form method="post" action="/chats/edit/<%= chat._id %>?_method=patch">
+        <h3>from :  <%= chat.from %></h3>
+        <h4>to :  <%= chat.to %></h3>
+        <label for="msg">Edit your message :  </label>
+        <textarea name="newMsg" cols="15" rows="8" id="msg"><%= chat.msg %></textarea>
+        <button>Edit</button>
+    </form>
+</body>
+</html>
